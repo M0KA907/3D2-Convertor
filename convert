@@ -12,7 +12,7 @@ from tools.probe import CACHE, ROOT
 
 parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
     epilog="Configure local tools once with ./install.sh (see NOTICE). Use regular files without symlinks. "
-           "The output is D2-preview.iso. Hardware compatibility is unverified.")
+           "The output is D2-preview.iso. Confirmed on GoldStar GDO-101M.")
 parser.add_argument("--wad", required=True, type=Path, help="Doom II IWAD file")
 parser.add_argument("--iso", required=True, type=Path, help="US 3DO Doom movie disc ISO (2048-byte sectors)")
 parser.add_argument("--output", type=Path, help="new directory outside the checkout (default ~/3D2-Disc)")
