@@ -186,16 +186,15 @@ if __name__ == "__main__":
     if parent.is_relative_to(Path(__file__).resolve().parents[1]):
         parser.error("use a directory outside the checkout")
     try:
-        with tempfile.TemporaryDirectory(dir=parent, prefix="3d2-maps-", delete=False) as tmp:
-            folder = Path(tmp)
-            try:
-                result = inspect(args.wad, lambda f, size: stage(f, size, folder))
-                (folder/"manifest.json").write_text(json.dumps(result, indent=2))
-            except BaseException:
-                shutil.rmtree(folder)
-                raise
-            missing = set().union(*result["unknown_single_player_types"].values())
-            print(folder.name, len(result["maps"]), "maps staged,", len(missing),
-                  "unresolved object types, runtime binding pending")
+        folder = Path(tempfile.mkdtemp(dir=parent, prefix="3d2-maps-"))
+        try:
+            result = inspect(args.wad, lambda f, size: stage(f, size, folder))
+            (folder/"manifest.json").write_text(json.dumps(result, indent=2))
+        except BaseException:
+            shutil.rmtree(folder)
+            raise
+        missing = set().union(*result["unknown_single_player_types"].values())
+        print(folder.name, len(result["maps"]), "maps staged,", len(missing),
+              "unresolved object types, runtime binding pending")
     except (ValueError, OSError, struct.error) as exc:
         parser.error(exc.strerror if isinstance(exc, OSError) else str(exc))

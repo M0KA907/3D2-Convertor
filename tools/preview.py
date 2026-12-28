@@ -322,6 +322,7 @@ void GrowWallList(void)
     InitSoundPlayer("system/audio/dsp/adpcmvarmono.dsp",0);''')
             if lookup:
                 replace(b"dcsqxdstereo.dsp",b"halfmono8.dsp")
+            replace(b"/NVRAM/DoomPrefs", b"/NVRAM/3D2Prefs")
             replace(b"StartMap >= 27",b"StartMap > 32")
             # DrawASpan emits whole words. Keep pending source data until
             # DrawCels completes, then reuse the same buffer for the next batch.
