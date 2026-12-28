@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Build a 3DO disc image from two explicit local files using the configured 3dt."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from tools.probe import CACHE, ROOT
+
+parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+    epilog="Configure local tools once with ./install.sh (see NOTICE). Use regular files without symlinks. "
+           "The output is D2-preview.iso. Hardware compatibility is unverified.")
+parser.add_argument("--wad", required=True, type=Path, help="Doom II IWAD file")
+parser.add_argument("--iso", required=True, type=Path, help="US 3DO Doom movie disc ISO (2048-byte sectors)")
+parser.add_argument("--output", type=Path, help="new directory outside the checkout (default ~/3D2-Disc)")
+args = parser.parse_args()
+os.umask(0o077)
+output = (args.output or Path.home() / "3D2-Disc").expanduser().absolute()
+if output.resolve().is_relative_to(ROOT) or output.exists() or not output.parent.is_dir():
+    parser.error(f"Choose a new folder outside the checkout with --output. Cannot use {output}")
+inputs = []
+for flag in ("--wad", "--iso"):
+    path = getattr(args, flag[2:]).expanduser().absolute()
+    if not path.is_file():
+        parser.error(f"{flag} needs a file: {path}")
+    inputs.extend([flag, str(path)])
+config = CACHE / "soundfont-path"
+if not config.is_file() or not Path(config.read_text()).is_file():
+    parser.error("Run ./install.sh first to configure your local tools and soundfont.")
+with tempfile.TemporaryDirectory() as tmp:
+    reference = Path(tmp) / "inputs.json"
+    python = [sys.executable, "-B"]
+    try:
+        with reference.open("wb") as report:
+            subprocess.run(python + ["tools/inputs.py", *inputs], cwd=ROOT, stdout=report, check=True)
+        subprocess.run(python + ["-m", "tools.preview", *inputs, "--reference", reference,
+                       "--adp4", "--soundfont", config.read_text(), "--output", output],
+                       cwd=ROOT, check=True)
+    except subprocess.CalledProcessError as exc:
+        sys.exit(exc.returncode)
+print("ISO passed 3dt verification and converter readback:", output / "D2-preview.iso")
