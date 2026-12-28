@@ -1,0 +1,68 @@
+{
+  "doom-reference": {
+    "url": "https://github.com/id-Software/DOOM.git",
+    "commit": "a77dfb96cb91780ca334d0d4cfd86957558007e0",
+    "tree": "0d4c802e4d6e73efb9f66113bb5e5dd8ff2dca0b",
+    "license": "GPL version 2 per README.TXT and LICENSE.TXT, historical file notices retained",
+    "classification": "development reference, excluded from setup and build inputs",
+    "consulted": {
+      "linuxdoom-1.10/info.c": "weapon, scenery and enemy state and object tables",
+      "linuxdoom-1.10/p_enemy.c": "A_CPosAttack and A_CPosRefire"
+    },
+    "paths": ["linuxdoom-1.10/info.c", "linuxdoom-1.10/info.h", "linuxdoom-1.10/p_mobj.c", "linuxdoom-1.10/p_enemy.c", "linuxdoom-1.10/r_data.c"]
+  },
+  "doom3do": {
+    "url": "https://github.com/Olde-Skuul/doom3do.git",
+    "commit": "8a5cdae476e09f2bedd2cc4dcd105dae4b35d4af",
+    "tree": "4edd539e79d33f7a08a4c928d113771e9dac0740",
+    "license": "MIT (code only), LICENSE",
+    "copyright": "2014 Olde Skuul, id Software and ZeniMax Media",
+    "classification": "local only, engine source and patch targets, preserve copyright and MIT license",
+    "paths": [
+      "LICENSE",
+      "README.md",
+      "source",
+      "lib/burger/burger.h",
+      "lib/burger/keycodes.h",
+      "lib/intmath/intmath.h",
+      "lib/string/string.h"
+    ]
+  },
+  "3do-devkit": {
+    "mastering": ["bin/tools/linux/3dt", "takeme/AppStartup", "takeme/System"],
+    "provenance": "trapexit/3do-devkit",
+    "commit": "54c277b1f2eb7b50961c56ea39a23b85075af305",
+    "tree": "978c5718f04823ad7261b94121d49a227ac2e27f",
+    "license": "mixed, redistribution unverified",
+    "classification": "local only, separately authorized SDK and compiler required",
+    "tool_source_references": {
+      "scope": "ISC source snapshots only. Binary build correspondence unverified.",
+      "3dt": "https://github.com/trapexit/3dt/blob/165693605f3c49af7ad44c05237b875bc7e11c57/LICENSE",
+      "modbin": "https://github.com/trapexit/modbin/blob/ff52724fd0031bf9add3d527ec9837e118e61c23/LICENSE"
+    },
+    "paths": [
+      "README.md",
+      "docs/compilers/license.txt",
+      "docs/devnotes/README.md",
+      "include/3do/*.h",
+      "Makefile",
+      "bin/tools/linux/modbin",
+      "bin/compiler/linux/armcc",
+      "bin/compiler/linux/armasm",
+      "bin/compiler/linux/armlink",
+      "lib/3do/cstartup.o",
+      "lib/3do/burger.lib",
+      "lib/3do/lib3do.lib",
+      "lib/3do/filesystem.lib",
+      "lib/3do/graphics.lib",
+      "lib/3do/audio.lib",
+      "lib/3do/music.lib",
+      "lib/3do/operamath.lib",
+      "lib/3do/input.lib",
+      "lib/3do/string.lib",
+      "lib/3do/clib.lib",
+      "lib/3do/swi.lib",
+      "lib/3do/intmath.lib"
+    ]
+  }
+}

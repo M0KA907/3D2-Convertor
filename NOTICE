@@ -1,0 +1,127 @@
+3D2-Convertor | Third-party notices
+===================================
+
+This independent homebrew project has no affiliation with or endorsement
+from the game or platform owners. LICENSE covers original converter code.
+The converter source excludes game media, firmware, sound banks, compiled tools
+and SDK libraries. The manifest sources.json identifies the pinned
+revisions. Their licenses apply separately. Retain this notice with the
+converter and with builds containing the modified engine. Keep LICENSE
+alongside it, including when separating an executable or image from its
+build directory.
+
+3DO engine
+----------
+Rebecca Ann Heineman and Olde Skuul released the 3DO Doom source,
+including Burgerlib 2 interfaces. The converter uses source fragments as
+patch targets and builds a modified engine locally. tools/actors.py
+generates D2Volley from the supplied source/enemy.c A_CyberAttack,
+selecting the projectile by enemy type. Engine dependencies include
+setup.c map order and sector bounds, doomrez.h and info.c sprite
+mappings, phase1.c rotation layout, sounds.h slots, pspr.c weapon
+lists and mmain.c and threedo.c menu and intro code. tools/shotgun.py
+generates D2Fire from the supplied pspr.c A_FireShotgun, retaining its
+aim and pellet loop while changing ammunition, spread, sound and flash.
+The following license covers upstream engine code and its fragments.
+It grants no rights to the game assets.
+https://github.com/Olde-Skuul/doom3do/tree/8a5cdae476e09f2bedd2cc4dcd105dae4b35d4af
+
+The MIT License (MIT)
+
+Copyright (c) 2014 Olde Skuul, id Software and ZeniMax Media
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Build and disc tools
+--------------------
+Antonio SJ Musumeci (trapexit) maintains the 3DO devkit and the 3dt
+disc packer, signer and verifier, and wrote the replacement modbin
+executable header tool. The 3dt (2026) and modbin (2020) source
+references in sources.json carry Musumeci's ISC notices.
+Exact correspondence of the separately installed devkit binaries to
+these source revisions is unverified. Preserve notices with tool copies.
+The devkit revision is identified in sources.json as trapexit/3do-devkit.
+
+Install authorized local copies separately. From the project directory
+configure the two pinned Git checkouts and a General MIDI SF2 once with
+./install.sh --engine "/path/to/doom3do" --devkit "/path/to/3do-devkit" --soundfont "/path/to/bank.sf2"
+The script checks local dependencies, loads the trusted sound bank
+with FluidSynth and saves paths in ~/.cache/3d2.
+It can reuse configured paths, existing pinned cache checkouts and an
+installed FluidR3 GM bank. It never downloads or repairs dependencies.
+Access to a copy does not establish permission to use it.
+
+The devkit combines components with different terms. These include the
+ARM SDT 2.51 Linux build 130 tools (Norcroft armcc 4.91, armasm 2.50
+and armlink 5.20), The 3DO Company's
+Portfolio headers, libraries, startup and system files, and additional
+libraries including Burgerlib. Some headers carry confidentiality
+restrictions. The ARM C++ agreement in docs/compilers/license.txt does
+not establish permission for the C toolchain. Verify that you have
+permission to obtain and use these components before running install.sh.
+Retain the 2022 ISC notices in Antonio SJ Musumeci's stddef.h, types.h and
+types_ptrdiff_t.h. The pinned burger.lib, intmath.lib and string.lib
+match archives in the engine tree. Check binary terms separately.
+The converter license grants no SDK or runtime redistribution rights.
+
+Host software
+-------------
+Supply x86-64 Linux, GNU Bash, Git, Python 3.11+, 32-bit glibc runtime
+and FluidSynth (libfluidsynth.so.3, LGPL-2.1-or-later), initiated by
+Peter Hanappe with contributions from Josh Green and others. Supply a
+General MIDI bank and verify its sample terms. FluidR3 GM is optional. Debian's
+fluid-soundfont 3.1-5.3 credits Frank Wen (2000-2002, 2008) and Toby
+Smithe (2008). See the linked file for Fluid's MIT grant, additional
+sample credits and separate Debian packaging terms.
+The optional CD writer is Thomas Schmitt's cdrskin from
+libburnia (GPL-2.0-or-later). The libburn 1.5.6 credits include Derek
+Foreman, Ben Jansens, Mario Danic and Thomas Schmitt. Consult installed
+packages for version-specific licenses and additional credits.
+https://github.com/FluidSynth/fluidsynth/blob/9a6d7c0df06dc87aa2f6ea302b00c4a89ba087df/AUTHORS
+https://metadata.ftp-master.debian.org/changelogs/main/f/fluid-soundfont/fluid-soundfont_3.1-5.3_copyright
+https://metadata.ftp-master.debian.org/changelogs/main/libb/libburn/libburn_1.5.6-1.1_copyright
+
+References and media
+--------------------
+Development used id Software's DOOM source as a reference, including
+the weapon, scenery and enemy states in linuxdoom-1.10/info.c and
+the chaingunner attack and refire logic in linuxdoom-1.10/p_enemy.c.
+At the pinned revision README.TXT credits ZeniMax Media Inc. and specifies
+GNU GPL version 2. LICENSE.TXT contains the license. Some files retain
+earlier notices. The converter neither fetches nor builds this tree.
+https://github.com/id-Software/DOOM/tree/a77dfb96cb91780ca334d0d4cfd86957558007e0
+
+Testing used the libretro Opera emulator. Console firmware is separate.
+https://github.com/libretro/opera-libretro
+
+Use only inputs you have permission to copy and adapt. Check the terms
+for your specific editions of Doom and Doom II, including the music,
+artwork and startup programs. The project grants no rights to those works.
+The converter includes Doom II level names and music identifiers in map
+order. The IWAD supplies maps, artwork, effects and compositions.
+Music uses the selected bank's samples. The retail disc supplies interface and
+credit graphics, logos, movies, IDLogo and Playmovie. The preview skips
+the engine's credits sequence even though the id, Art Data and Logicware
+credit resources are retained. BannerScreen combines a retail descriptor
+with decoded logo art. The devkit supplies AppStartup and System.
+LaunchMe is the newly linked engine.
+These source notices do not supply all credits for generated media.
+Check the actual bank, assets, finale text and linked components separately.
+Keep the resulting files private unless you have permission to
+distribute all included material.
